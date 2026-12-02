@@ -1,25 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   rush01.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: geduardo <geduardo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 11:03:17 by geduardo          #+#    #+#             */
-/*   Updated: 2026/11/28 20:05:43 by geduardo         ###   ########.fr       */
+/*   Created: 2026/11/29 15:57:05 by geduardo          #+#    #+#             */
+/*   Updated: 2026/11/29 16:48:12 by geduardo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#ifndef RUSH01_H
+# define RUSH01_H
 
-void board (void);
-int	validate_space(void);
-void validate_group (char *col_top, char *col_bottom, char *row_left, char *row_right);
-void search_four(int board[4][4], char col_top, char col_bottom, char row_left, char row_right);
-void	put_string(char *str);
+# include <unistd.h>
 
-int	main(void)
-{
-	board();
-	return(0);
-}
+int		validate_group(char groups[4][5], char *argv);
+void	search_four(int board[4][4], char groups[4][5]);
+void	search_one(int board[4][4], char groups[4][5]);
+int		check_views(int board[4][4], char groups[4][5], int row, int col);
+int		solve(int board[4][4], char groups[4][5], int pos);
+void	board(char *argv);
+
+#endif
